@@ -4,93 +4,185 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Community Signal</title>
+<meta name="theme-color" content="#101e32">
+<title>Community Signal | Stay Informed</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172536}
-header{background:#101f30;color:white;padding:22px 18px}
-.brand{font-size:23px;font-weight:bold;letter-spacing:1px}
-.brand span{color:#60c5ff}
-nav{margin-top:18px;display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-.hero{background:#142b40;color:white;padding:65px 22px;text-align:center}
-.hero h1{font-size:36px;margin:0 0 15px}
-.hero p{color:#c8d8e7;line-height:1.7;max-width:520px;margin:auto}
-.button{display:inline-block;margin-top:24px;background:#168bd0;color:white;padding:14px 23px;border-radius:8px;text-decoration:none;font-weight:bold}
-.container{max-width:900px;margin:auto;padding:28px 18px}
-.card{background:white;padding:24px;border-radius:13px;margin-bottom:20px;box-shadow:0 3px 15px #142b4010}
-.card h2{margin-top:0}
-.card p{line-height:1.7;color:#536477}
-.price{font-size:35px;font-weight:bold;color:#168bd0}
-ul{line-height:2;color:#536477}
-.notice{background:#e9f4fc;padding:16px;border-radius:9px;line-height:1.6}
-footer{background:#101f30;color:#c8d8e7;text-align:center;padding:28px 15px;font-size:13px}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3f6fb;color:#172438;font-family:Arial,sans-serif}
+header{background:#101e32;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:21px;font-weight:800;letter-spacing:1px}
+.logo span{color:#42b8ff}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#dce7f4;text-decoration:none;font-size:14px}
+nav a:hover{color:#42b8ff}
+.hero{background:linear-gradient(125deg,#101e32,#183d61);color:white;padding:85px 20px;text-align:center}
+.hero h1{font-size:clamp(34px,6vw,55px);margin:0 auto 18px;max-width:760px;line-height:1.12}
+.hero p{max-width:620px;margin:auto;color:#d1deed;line-height:1.8;font-size:17px}
+.btn{display:inline-block;background:#168fe0;color:white;padding:14px 23px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:23px}
+.btn:hover{background:#0876c1}
+.container{max-width:1050px;margin:auto;padding:45px 18px}
+.section-title{text-align:center;margin-bottom:28px}
+.section-title p{color:#65758a;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:white;border:1px solid #e5eaf1;border-radius:14px;padding:25px;box-shadow:0 5px 18px #17243809}
+.card h3{margin-top:0}
+.card p{color:#617187;line-height:1.7}
+.symbol{font-size:27px;margin-bottom:12px}
+.chat-preview{background:white;border:1px solid #e1e8f0;border-radius:14px;overflow:hidden;max-width:760px;margin:auto}
+.chat-head{background:#18334f;color:white;padding:20px}
+.chat-head p{color:#c9d9e8;margin-bottom:0}
+.room{padding:16px 20px;border-bottom:1px solid #edf0f4;display:flex;justify-content:space-between;gap:10px}
+.room small{color:#78869a}
+.room strong{display:block;margin-bottom:5px}
+.chat-note{padding:18px;background:#edf6fd;color:#38536e;font-size:13px;line-height:1.6}
+.membership{background:#101e32;color:white;border-radius:18px;padding:35px 24px;text-align:center;max-width:650px;margin:auto}
+.price{font-size:48px;font-weight:800;margin:15px 0}
+.price small{font-size:16px;color:#b9c9da;font-weight:normal}
+.membership ul{display:inline-block;text-align:left;color:#d3dfed;line-height:2}
+.notice{background:#eaf4fc;border-left:4px solid #168fe0;padding:17px;border-radius:7px;line-height:1.7;color:#35516e}
+footer{background:#0c1929;color:#c6d3e1;padding:35px 20px;text-align:center;font-size:13px;line-height:1.8}
+footer a{color:#66c5ff}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}.hero{padding:65px 18px}.container{padding:35px 15px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="brand">COMMUNITY <span>SIGNAL</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#resources">Resources</a>
-<a href="#membership">Membership</a>
-</nav>
+  <div class="logo">COMMUNITY <span>SIGNAL</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#updates">Updates</a>
+    <a href="#chat">Community Chat</a>
+    <a href="#resources">Resources</a>
+    <a href="#membership">Membership</a>
+  </nav>
 </header>
 
 <section class="hero" id="home">
-<h1>Stay Informed. Stay Connected.</h1>
-<p>A community information platform providing educational resources, public updates, and immigration-related information.</p>
-<a class="button" href="#resources">Explore Resources</a>
+  <h1>Know More. Stay Informed. Stay Connected.</h1>
+  <p>A community information platform bringing people together through educational resources, public updates, and online discussions.</p>
+  <a class="btn" href="#membership">Explore Membership</a>
 </section>
 
-<main class="container">
-
-<section class="card" id="about">
-<h2>About Community Signal</h2>
-<p>Community Signal is designed to help communities access reliable public information, understand their rights, and stay informed about immigration-related developments.</p>
-<div class="notice">
-Information shared through this platform should be verified. Appearance, language, ethnicity, or neighborhood are not evidence of immigration status.
-</div>
+<main>
+<section class="container" id="updates">
+  <div class="section-title">
+    <h2>Stay Connected to Your Community</h2>
+    <p>Information and resources organized in one convenient place.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="symbol">📰</div>
+      <h3>Community Updates</h3>
+      <p>Access curated public announcements, important developments, and information from established sources.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">💬</div>
+      <h3>Group Discussions</h3>
+      <p>Connect with other members through text-based group conversations. No phone calls required.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">📚</div>
+      <h3>Educational Resources</h3>
+      <p>Explore helpful information, community resources, and links to trusted organizations.</p>
+    </div>
+  </div>
 </section>
 
-<section class="card" id="resources">
-<h2>Community Resources</h2>
-<p>Find educational information and resources from established organizations.</p>
-<ul>
-<li><a href="https://www.uscis.gov/" target="_blank">U.S. Citizenship and Immigration Services</a></li>
-<li><a href="https://www.ice.gov/" target="_blank">U.S. Immigration and Customs Enforcement</a></li>
-<li><a href="https://www.nilc.org/" target="_blank">National Immigration Law Center</a></li>
-<li><a href="https://www.aclu.org/" target="_blank">American Civil Liberties Union</a></li>
-</ul>
+<section class="container" id="chat">
+  <div class="section-title">
+    <h2>Community Chat</h2>
+    <p>Join conversations, exchange information, and connect with the community.</p>
+  </div>
+
+  <div class="chat-preview">
+    <div class="chat-head">
+      <h3>Community Discussion Rooms</h3>
+      <p>Text-based conversations. Participate using a display name.</p>
+    </div>
+
+    <div class="room">
+      <div><strong>General Discussion</strong><small>Community conversations and questions</small></div>
+      <span>💬</span>
+    </div>
+    <div class="room">
+      <div><strong>Community Updates</strong><small>Discuss verified public announcements</small></div>
+      <span>📰</span>
+    </div>
+    <div class="room">
+      <div><strong>Resources & Education</strong><small>Share useful educational resources</small></div>
+      <span>📚</span>
+    </div>
+    <div class="room">
+      <div><strong>Members Lounge</strong><small>Expanded member discussions</small></div>
+      <span>⭐</span>
+    </div>
+
+    <div class="chat-note">
+      Chat rooms are a preview. Live messaging, accounts, and moderation tools have not been connected yet. Users will be able to participate with a pseudonymous display name without providing a phone number. The service will explain what account and technical information it collects.
+    </div>
+  </div>
 </section>
 
-<section class="card">
-<h2>Public Information Submissions</h2>
-<p>Community members can suggest links to official public notices or submit corrections to published educational information.</p>
-<p>Do not submit names, photographs, addresses, vehicle details, suspected immigration status, or information identifying private individuals. This demonstration page does not transmit or store submissions.</p>
+<section class="container" id="resources">
+  <div class="section-title">
+    <h2>Trusted Information & Resources</h2>
+    <p>Start with established organizations and official public information.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>USCIS</h3>
+      <p>Official immigration services, forms, and information.</p>
+      <a href="https://www.uscis.gov/" target="_blank" rel="noopener">Visit USCIS →</a>
+    </div>
+    <div class="card">
+      <h3>National Immigration Law Center</h3>
+      <p>Educational resources and information about immigration-related rights.</p>
+      <a href="https://www.nilc.org/" target="_blank" rel="noopener">Visit NILC →</a>
+    </div>
+    <div class="card">
+      <h3>American Civil Liberties Union</h3>
+      <p>Know-your-rights information and educational resources.</p>
+      <a href="https://www.aclu.org/" target="_blank" rel="noopener">Visit ACLU →</a>
+    </div>
+  </div>
 </section>
 
-<section class="card" id="membership">
-<h2>Community Signal Membership</h2>
-<div class="price">$10 <small style="font-size:15px;color:#536477">/ month</small></div>
-<p>Planned membership benefits include:</p>
-<ul>
-<li>Access to expanded educational resources</li>
-<li>Community information updates</li>
-<li>Member resource dashboard</li>
-</ul>
-<p><strong>Membership payments are not active yet.</strong></p>
+<section class="container" id="membership">
+  <div class="membership">
+    <h2>Become a Community Signal Member</h2>
+    <p>Get more from your community information platform.</p>
+    <div class="price">$10 <small>/ month</small></div>
+    <ul>
+      <li>Access to expanded educational resources</li>
+      <li>Member discussion rooms</li>
+      <li>Curated community information</li>
+      <li>Organized resource library</li>
+      <li>Text-based participation without phone calls</li>
+    </ul>
+    <br>
+    <span class="btn" style="background:#53677f;cursor:default">Membership Coming Soon</span>
+    <p style="font-size:12px;color:#b9c9da">Payments and subscriptions are not active yet.</p>
+  </div>
 </section>
 
+<section class="container">
+  <div class="notice">
+    <strong>Community guidelines and privacy:</strong>
+    Use pseudonyms responsibly. Do not post private individuals' names, photographs, addresses, vehicle details, or unverified allegations. Discussions should focus on public information, education, and respectful community conversation. Moderation and reporting tools will be needed before live chat launches.
+  </div>
+</section>
 </main>
 
 <footer>
-<strong>COMMUNITY SIGNAL</strong>
-<p>Community information. Reliable resources. Public awareness.</p>
-<p>© 2026 Community Signal</p>
+  <strong>COMMUNITY SIGNAL</strong>
+  <p>Community Information. Reliable Resources. Real Connections.</p>
+  <p>© 2026 Community Signal</p>
+  <p>Educational information is not legal advice.</p>
 </footer>
 
 </body>
 </html>
+
