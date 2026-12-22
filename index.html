@@ -193,6 +193,71 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 </script>
+<section class="container" id="account">
+  <h2>Join Community Signal</h2>
+  <p>Create an account or log in to your membership.</p>
+
+  <h3>Create Account</h3>
+  <form id="signup-form">
+    <input id="signup-username" type="text" placeholder="Choose a username" required>
+    <input id="signup-email" type="email" placeholder="Email address" required>
+    <input id="signup-password" type="password" placeholder="Password (at least 6 characters)" minlength="6" required>
+    <button type="submit">Create Account</button>
+  </form>
+
+  <h3>Already a Member? Log In</h3>
+  <form id="login-form">
+    <input id="login-email" type="email" placeholder="Email address" required>
+    <input id="login-password" type="password" placeholder="Password" required>
+    <button type="submit">Log In</button>
+  </form>
+
+  <p id="account-message"></p>
+</section>
+
+<script>
+const message = document.getElementById("account-message");
+
+document.getElementById("signup-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const username = document.getElementById("signup-username").value.trim();
+  const email = document.getElementById("signup-email").value.trim();
+  const password = document.getElementById("signup-password").value;
+
+  message.textContent = "Creating account...";
+
+  const { error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { username }
+    }
+  });
+
+  message.textContent = error
+    ? error.message
+    : "Account created. Check your email if confirmation is required.";
+});
+
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("login-email").value.trim();
+  const password = document.getElementById("login-password").value;
+
+  message.textContent = "Logging in...";
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  message.textContent = error
+    ? error.message
+    : "You are logged in.";
+});
+</script>
 </body>
 </html>
 
